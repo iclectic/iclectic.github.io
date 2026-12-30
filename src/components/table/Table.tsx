@@ -39,6 +39,12 @@ const PHONE = 820
 const useBrowserLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect
 const clamp = (value: number, low: number, high: number) => Math.min(Math.max(value, low), high)
 
+/** The page in the menu that each object belongs to. Pointing at one lifts the other. */
+function topicOf(thing: Thing) {
+  if (thing.id === 'ibim') return 'about'
+  return thing.group === 'people' ? 'community' : thing.group === 'stage' ? 'speaking' : 'work'
+}
+
 function thingAfter(id: string, step: 1 | -1): Thing {
   const index = things.findIndex((thing) => thing.id === id)
   return things[(index + step + things.length) % things.length]
@@ -272,6 +278,7 @@ export default function Table({ children }: { children: React.ReactNode }) {
                 }}
                 className={styles.thing}
                 data-away={state.away ? '' : undefined}
+                data-topic={topicOf(thing)}
                 data-open={state.isOpen ? '' : undefined}
                 data-jump={entering === thing.id ? '' : undefined}
                 style={

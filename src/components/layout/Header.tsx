@@ -51,6 +51,7 @@ export default function Header() {
               <li key={item.href}>
                 <GlideLink
                   href={item.href}
+                  data-nav={item.label.toLowerCase()}
                   aria-current={isCurrent(item.href, pathname) ? 'page' : undefined}
                   className="pill !px-3.5 hover:underline aria-[current=page]:font-semibold aria-[current=page]:underline aria-[current=page]:decoration-2 underline-offset-[6px]"
                 >

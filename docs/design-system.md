@@ -40,6 +40,8 @@ One family, Familjen Grotesk, hosted with the site by `next/font`. Sizes are `di
 - With reduced motion, things fade and nothing travels.
 - Use the browser. There is no animation library, and a new one needs a strong reason.
 
+The table answers the menu. Pointing at a page lifts the objects that belong to it and dims the rest.
+
 The pieces:
 
 - `Table.tsx` has the objects, dragging, opening and arranging.

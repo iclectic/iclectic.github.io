@@ -133,6 +133,23 @@
   }
 }
 
+/* The table answers the menu: pointing at a page lifts the objects that belong to it. */
+@media (min-width: 820px) {
+  [data-topic] button { transition: transform 620ms var(--ease-glide), translate 320ms var(--ease-out); }
+  body:has([data-nav='work']:is(:hover, :focus-visible)) [data-topic]:not([data-topic='work'], [data-away], [data-open]) { opacity: 0.22; }
+  body:has([data-nav='work']:is(:hover, :focus-visible)) [data-topic='work']:not([data-open]) button { translate: 0 -10px; }
+  body:has([data-nav='speaking']:is(:hover, :focus-visible)) [data-topic]:not([data-topic='speaking'], [data-away], [data-open]) { opacity: 0.22; }
+  body:has([data-nav='speaking']:is(:hover, :focus-visible)) [data-topic='speaking']:not([data-open]) button { translate: 0 -10px; }
+  body:has([data-nav='community']:is(:hover, :focus-visible)) [data-topic]:not([data-topic='community'], [data-away], [data-open]) { opacity: 0.22; }
+  body:has([data-nav='community']:is(:hover, :focus-visible)) [data-topic='community']:not([data-open]) button { translate: 0 -10px; }
+  body:has([data-nav='about']:is(:hover, :focus-visible)) [data-topic]:not([data-topic='about'], [data-away], [data-open]) { opacity: 0.22; }
+  body:has([data-nav='about']:is(:hover, :focus-visible)) [data-topic='about']:not([data-open]) button { translate: 0 -10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-topic] button { translate: none !important; transition: none; }
+}
+
 /* A picture that is opened glides to its place on the next page. */
 ::view-transition-group(glide) {
   animation-duration: 520ms;
