@@ -54,20 +54,8 @@ function getContentFromDirectory(directory: string): ContentItem[] {
     .sort((a, b) => new Date(b.frontMatter.date).getTime() - new Date(a.frontMatter.date).getTime())
 }
 
-export function getAllWork(): ContentItem[] {
-  return getContentFromDirectory('case-studies')
-}
-
 export function getAllWriting(): ContentItem[] {
   return getContentFromDirectory('writing')
-}
-
-export function getAllCaseStudies(): ContentItem[] {
-  return getContentFromDirectory('case-studies')
-}
-
-export function getAllContent(directory: string): ContentItem[] {
-  return getContentFromDirectory(directory)
 }
 
 export function getContentBySlug(directory: string, slug: string): ContentItem | null {

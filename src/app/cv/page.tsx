@@ -1,197 +1,89 @@
-import Link from 'next/link'
-import Card from '@/components/primitives/Card'
-import Container from '@/components/primitives/Container'
-import Section from '@/components/primitives/Section'
-import Tag from '@/components/primitives/Tag'
+import { GlideLink } from '@/components/ui/Glide'
+import { projects } from '@/data/projects'
+import { capabilities, communities, contributions, earlierRoles, education, paper, talks } from '@/data/record'
+import { site } from '@/data/site'
+import { shortDate } from '@/lib/format'
 import { createMetadata } from '@/lib/seo'
 
 export const metadata = createMetadata({
   title: 'CV',
-  description: 'Career overview for Ibim Braide. Freelance engineer, community organiser, and open source contributor.',
+  description: 'The CV of Ibim Braide: software, communities, talks, open source, education and earlier roles.',
   path: '/cv',
 })
 
-const timeline = [
-  {
-    type: 'work' as const,
-    title: 'Community Organiser',
-    org: 'Flutter Birmingham',
-    period: '2024 - Present',
-    description:
-      'Founded and run a recurring Flutter meetup. Delivered 10+ sessions, supported 6 first-time speakers, and shipped community tooling (checkin-qr, flutter-birmingham-hub) in the open.',
-  },
-  {
-    type: 'work' as const,
-    title: 'Community Organiser and Steering Support',
-    org: 'Golang Birmingham',
-    period: '2025 - Present',
-    description:
-      'Joined the organising team to shape programming, speaker coordination, and community direction for the local Go developer community.',
-  },
-  {
-    type: 'education' as const,
-    title: 'MSc Computer Science',
-    org: 'Birmingham City University',
-    period: '2022 - 2023',
-    description:
-      'Modules in AI Fundamentals, Software Analysis and Design, and Research Methods. Published MSc research on SSRN. Built a Masters project applying machine learning to a structured problem domain.',
-  },
-  {
-    type: 'work' as const,
-    title: 'IT Support Specialist',
-    org: 'Frannberry School',
-    period: '2022',
-    description:
-      'Standardised hardware deployment across the school, reducing setup time for new staff machines. Diagnosed recurring software issues and created documentation to prevent repeat tickets.',
-  },
-  {
-    type: 'work' as const,
-    title: 'Technical Support Engineer',
-    org: 'Tek Experts',
-    period: '2021 - 2022',
-    description:
-      'Handled Microsoft 365 escalations across NOAM and EMEA. Resolved Entra ID synchronisation issues affecting multi-tenant environments. Consistently met SLA targets in a high-volume remote support role.',
-  },
-  {
-    type: 'education' as const,
-    title: 'BCS Certificate in IT',
-    org: 'Compunet Limited',
-    period: '2021',
-    description:
-      'Professional certification covering networking, data management, requirements analysis, and programming fundamentals. Bridged the gap between support experience and formal software engineering study.',
-  },
-  {
-    type: 'work' as const,
-    title: 'Mechanical Maintenance Technician (Trainee)',
-    org: 'Prime Atlantic Cegelec',
-    period: '2019 - 2021',
-    description:
-      'Maintained pneumatic, hydraulic, and electrical actuator systems in an industrial environment. Built diagnostic discipline and attention to failure modes that later informed how I think about software reliability.',
-  },
-  {
-    type: 'work' as const,
-    title: 'IT Support Specialist',
-    org: 'Frannberry School',
-    period: '2017 - 2019',
-    description:
-      'First IT role. Set up computer labs, troubleshot software across staff machines, and became the go-to technical resource for the school. This is where I decided to pursue software engineering seriously.',
-  },
-  {
-    type: 'work' as const,
-    title: 'Corps Member',
-    org: 'National Youth Service Corps (NYSC)',
-    period: '2016 - 2017',
-    description: 'National service in Niger State under VSO supervision. Led agricultural project coordination and gained experience working in resource-constrained environments.',
-  },
-  {
-    type: 'education' as const,
-    title: 'BEng Computer Engineering',
-    org: 'University of Benin',
-    period: '2009 - 2015',
-    description:
-      'Engineering foundation across hardware, software, networks, and embedded systems. Completed SIWES industrial placement and a final-year project in computer systems.',
-  },
-]
+const selected = ['state-fence', 'flutter-state-visualiser', 'flutter-what-if', 'textara', 'flashhh', 'verimundi']
 
-const skills = {
-  Languages: ['TypeScript', 'JavaScript', 'Python', 'SQL', 'Go', 'Dart'],
-  Frontend: ['React', 'Next.js', 'Vue.js', 'Tailwind CSS', 'HTML', 'CSS'],
-  Mobile: ['Flutter'],
-  Backend: ['Node.js', 'PostgreSQL', 'Firebase'],
-  Data: ['pandas', 'scikit-learn', 'Tableau'],
-  Tools: ['Git', 'Figma', 'VS Code', 'CI/CD'],
+function Row({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <section className="grid gap-4 border-t border-line py-10 lg:grid-cols-[1fr_2.4fr]">
+      <h2 className="text-heading">{title}</h2>
+      <div className="max-w-3xl">{children}</div>
+    </section>
+  )
 }
 
 export default function CVPage() {
   return (
-    <>
-      <section className="pt-20 pb-8 md:pt-28">
-        <Container>
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <p className="text-caption uppercase tracking-[0.2em] text-muted dark:text-muted-dark">
-                CV
-              </p>
-              <h1 className="mt-4 font-display text-h1 text-foreground dark:text-foreground-dark">
-                Curriculum Vitae
-              </h1>
-              <p className="mt-2 text-body text-muted dark:text-muted-dark">
-                A structured overview of my career, education, and skills.
-              </p>
-            </div>
-            <Link
-              href="/IBIM_BRAIDE_CURRICULUM_VITAE.pdf"
-              target="_blank"
-              download
-              className="inline-flex items-center gap-2 self-start rounded-lg bg-foreground px-5 py-2.5 text-body-sm font-semibold text-background transition-colors hover:bg-foreground/80 dark:bg-foreground-dark dark:text-background-dark dark:hover:bg-foreground-dark/80"
-            >
-              <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-              </svg>
-              Download PDF
-            </Link>
-          </div>
-        </Container>
-      </section>
+    <div className="page pt-14 md:pt-20">
+      <h1 className="text-display">{site.name}</h1>
+      <p className="mt-4 text-lead">{site.role}, {site.location}</p>
+      <p className="no-print mb-14 mt-6 text-small text-soft">
+        This page prints cleanly. For anything else, please <GlideLink href="/contact" className="link">get in touch</GlideLink>.
+      </p>
 
-      <Section>
-        <Container>
-          <h2 className="font-display text-h2 text-foreground dark:text-foreground-dark mb-8">
-            Skills
-          </h2>
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {Object.entries(skills).map(([category, items]) => (
-              <Card key={category} className="p-5">
-                <h3 className="text-body-sm font-semibold text-foreground dark:text-foreground-dark mb-3">
-                  {category}
-                </h3>
-                <div className="flex flex-wrap gap-1.5">
-                  {items.map((skill) => (
-                    <Tag key={skill} tone="neutral">
-                      {skill}
-                    </Tag>
-                  ))}
-                </div>
-              </Card>
-            ))}
-          </div>
-        </Container>
-      </Section>
-
-      <Section>
-        <Container>
-          <h2 className="font-display text-h2 text-foreground dark:text-foreground-dark mb-10">
-            Timeline
-          </h2>
-          <div className="space-y-4">
-            {timeline.map((item) => (
-              <Card key={`${item.title}-${item.period}`} className="p-6">
-                <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
-                  <div>
-                    <div className="flex items-center gap-2">
-                      <h3 className="font-display text-h3 text-foreground dark:text-foreground-dark">
-                        {item.title}
-                      </h3>
-                      <Tag tone={item.type === 'education' ? 'accent' : 'neutral'}>
-                        {item.type === 'education' ? 'Education' : 'Work'}
-                      </Tag>
-                    </div>
-                    <p className="mt-1 text-body-sm text-muted dark:text-muted-dark">
-                      {item.org}
-                    </p>
-                  </div>
-                  <span className="text-body-sm text-muted dark:text-muted-dark whitespace-nowrap">
-                    {item.period}
-                  </span>
-                </div>
-                <p className="mt-3 text-body-sm text-foreground/70 dark:text-foreground-dark/70 max-w-2xl">
-                  {item.description}
-                </p>
-              </Card>
-            ))}
-          </div>
-        </Container>
-      </Section>
-    </>
+      <Row title="Software">
+        <ul className="space-y-4">
+          {projects.filter((project) => selected.includes(project.slug)).map((project) => (
+            <li key={project.slug}>
+              <GlideLink href={`/projects/${project.slug}`} className="link font-semibold">{project.name}</GlideLink>
+              <span className="text-soft">, {project.status}</span>
+              <p>{project.line}</p>
+            </li>
+          ))}
+        </ul>
+      </Row>
+      <Row title="Communities">
+        <ul className="space-y-4">
+          {communities.map((item) => (
+            <li key={item.id}><strong className="font-semibold">{item.name}</strong><span className="text-soft">, {item.role.toLowerCase()}</span><p>{item.about}</p></li>
+          ))}
+        </ul>
+      </Row>
+      <Row title="Talks">
+        <ul className="space-y-3">
+          {talks.map((talk) => (
+            <li key={talk.id}><strong className="font-semibold">{talk.title}</strong><p className="text-soft">{talk.event}, {shortDate(talk.date)}</p></li>
+          ))}
+        </ul>
+      </Row>
+      <Row title="Open source">
+        <p>
+          Merged pull requests in {[...new Set(contributions.map((item) => item.project))].join(', ')}.{' '}
+          <GlideLink href="/open-source" className="link font-semibold">See each one</GlideLink>.
+        </p>
+      </Row>
+      <Row title="Capabilities">
+        <dl className="space-y-2">
+          {capabilities.map((item) => (
+            <div key={item.area}><dt className="inline font-semibold">{item.area}: </dt><dd className="inline">{item.items}.</dd></div>
+          ))}
+        </dl>
+      </Row>
+      <Row title="Education and research">
+        <ul className="space-y-3">
+          {education.map((item) => (
+            <li key={item.award}><strong className="font-semibold">{item.award}</strong>, {item.place}</li>
+          ))}
+          <li><a href={paper.href} className="link font-semibold">{paper.title}</a><p className="text-soft">SSRN, {shortDate(paper.date)}. {paper.note}</p></li>
+        </ul>
+      </Row>
+      <Row title="Earlier roles">
+        <ul className="space-y-3">
+          {earlierRoles.map((item) => (
+            <li key={item.role}><strong className="font-semibold">{item.role}</strong>, {item.place}<span className="text-soft">, {item.period}</span></li>
+          ))}
+        </ul>
+      </Row>
+    </div>
   )
 }

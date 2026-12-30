@@ -1,4 +1,4 @@
-import { siteSettings } from '@/data/site'
+import { site } from '@/data/site'
 import { getAllWriting } from '@/lib/mdx'
 
 export const dynamic = 'force-static'
@@ -18,7 +18,7 @@ export async function GET() {
 
   const entries = articles
     .map((article) => {
-      const url = `${siteSettings.url}/writing/${article.slug}`
+      const url = `${site.url}/writing/${article.slug}/`
       return `  <entry>
     <title>${escapeXml(article.frontMatter.title)}</title>
     <link href="${url}" />
@@ -31,12 +31,12 @@ export async function GET() {
 
   const feed = `<?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
-  <title>${escapeXml(siteSettings.name)}</title>
-  <subtitle>${escapeXml(siteSettings.description)}</subtitle>
-  <link href="${siteSettings.url}" />
-  <link href="${siteSettings.url}/atom.xml" rel="self" />
+  <title>${escapeXml(site.name)}</title>
+  <subtitle>${escapeXml(site.description)}</subtitle>
+  <link href="${site.url}" />
+  <link href="${site.url}/atom.xml" rel="self" />
   <updated>${new Date(updated).toISOString()}</updated>
-  <id>${siteSettings.url}</id>
+  <id>${site.url}</id>
 ${entries}
 </feed>`
 

@@ -1,19 +1,13 @@
 import { MDXRemote } from 'next-mdx-remote/rsc'
-import type { ReactElement } from 'react'
+import type { ComponentPropsWithoutRef } from 'react'
+import { SmartLink } from '@/components/ui/Glide'
 
-import { mdxComponents } from './MDXComponents'
-
-interface MDXContentProps {
-  source: string
+const components = {
+  a: ({ href = '', children }: ComponentPropsWithoutRef<'a'>) => <SmartLink href={href}>{children}</SmartLink>,
+  // Wide code scrolls, so it must be reachable with a keyboard.
+  pre: (props: ComponentPropsWithoutRef<'pre'>) => <pre tabIndex={0} {...props} />,
 }
 
-type RemoteMdxComponent = (props: {
-  source: string
-  components: typeof mdxComponents
-}) => ReactElement
-
-const RemoteMdx = MDXRemote as unknown as RemoteMdxComponent
-
-export default function MDXContent({ source }: MDXContentProps) {
-  return <RemoteMdx source={source} components={mdxComponents} />
+export default function MDXContent({ source }: { source: string }) {
+  return <MDXRemote source={source} components={components} />
 }
