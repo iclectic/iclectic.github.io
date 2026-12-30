@@ -1,57 +1,29 @@
-import ContactForm from '@/components/forms/ContactForm'
-import Button from '@/components/primitives/Button'
-import Container from '@/components/primitives/Container'
-import { siteSettings } from '@/data/site'
+import ContactForm from '@/components/ui/ContactForm'
+import { site } from '@/data/site'
 import { createMetadata } from '@/lib/seo'
 
 export const metadata = createMetadata({
   title: 'Contact',
-  description: 'Get in touch about freelance engineering, community work, or collaboration.',
+  description: 'Get in touch with Ibim Braide about software, speaking, or a community event in Birmingham.',
   path: '/contact',
 })
 
 export default function ContactPage() {
   return (
-    <section className="pt-20 pb-20 md:pt-28">
-      <Container>
-        <div className="mx-auto max-w-xl">
-          <p className="kicker">
-            Contact
-          </p>
-          <h1 className="mt-4 font-display text-h1 text-foreground dark:text-foreground-dark">
-            Get in touch
-          </h1>
-          <p className="mt-4 text-body text-muted dark:text-muted-dark">
-            I welcome thoughtful conversations about freelance engineering, community building, open source, and
-            collaboration. Share your goals and I will respond with clear next steps.
-          </p>
-
-          <div className="mt-8 border-y border-border py-4 dark:border-border-dark">
-            <p className="font-mono text-[0.68rem] uppercase tracking-[0.16em] text-accent dark:text-accent-dark">
-              Currently open
-            </p>
-            <p className="mt-2 text-body-sm text-foreground dark:text-foreground-dark">
-              Freelance work on mobile and full stack delivery, speaking invitations, and open source collaboration.
-            </p>
-          </div>
-
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Button href={`mailto:${siteSettings.author.email}`} variant="secondary">
-              {siteSettings.author.email}
-            </Button>
-            <Button href={siteSettings.author.linkedin} variant="ghost" external>
-              LinkedIn
-            </Button>
-            <Button href={siteSettings.author.github} variant="ghost" external>
-              GitHub
-            </Button>
-          </div>
-
-          <div className="mt-12">
-            <ContactForm />
-          </div>
-        </div>
-      </Container>
-    </section>
+    <div className="page grid gap-14 pt-14 md:pt-20 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
+      <div>
+        <h1 className="text-display">Say hello</h1>
+        <p className="mt-6 max-w-read text-lead">
+          I am always happy to talk about application correctness, developer tools, or a community event that needs a
+          speaker.
+        </p>
+        <ul className="mt-10 space-y-3 text-lead">
+          <li><a href={`mailto:${site.email}`} className="link break-words">{site.email}</a></li>
+          <li><a href={site.links.linkedin} className="link">LinkedIn</a></li>
+          <li><a href={site.links.github} className="link">GitHub</a></li>
+        </ul>
+      </div>
+      <ContactForm />
+    </div>
   )
 }

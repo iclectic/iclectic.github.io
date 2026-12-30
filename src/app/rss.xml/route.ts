@@ -1,4 +1,4 @@
-import { siteSettings } from '@/data/site'
+import { site } from '@/data/site'
 import { getAllWriting } from '@/lib/mdx'
 
 export const dynamic = 'force-static'
@@ -11,8 +11,8 @@ export async function GET() {
       (article) => `    <item>
       <title><![CDATA[${article.frontMatter.title}]]></title>
       <description><![CDATA[${article.frontMatter.description}]]></description>
-      <link>${siteSettings.url}/writing/${article.slug}</link>
-      <guid isPermaLink="true">${siteSettings.url}/writing/${article.slug}</guid>
+      <link>${site.url}/writing/${article.slug}/</link>
+      <guid isPermaLink="true">${site.url}/writing/${article.slug}/</guid>
       <pubDate>${new Date(article.frontMatter.date).toUTCString()}</pubDate>
     </item>`
     )
@@ -21,11 +21,11 @@ export async function GET() {
   const feed = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>${siteSettings.name}</title>
-    <description>${siteSettings.description}</description>
-    <link>${siteSettings.url}</link>
-    <language>${siteSettings.locale}</language>
-    <atom:link href="${siteSettings.url}/rss.xml" rel="self" type="application/rss+xml" />
+    <title>${site.name}</title>
+    <description>${site.description}</description>
+    <link>${site.url}</link>
+    <language>${site.locale}</language>
+    <atom:link href="${site.url}/rss.xml" rel="self" type="application/rss+xml" />
 ${items}
   </channel>
 </rss>`

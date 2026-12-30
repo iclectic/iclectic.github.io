@@ -1,72 +1,36 @@
 /** @type {import('tailwindcss').Config} */
-
 const { fontFamily } = require('tailwindcss/defaultTheme')
 
+const token = (name) => `rgb(var(--${name}) / <alpha-value>)`
+
 module.exports = {
-  content: [
-    './src/**/*.{js,ts,jsx,tsx}',
-    './content/**/*.{md,mdx}',
-  ],
+  content: ['./src/**/*.{ts,tsx}'],
   darkMode: 'class',
   theme: {
+    screens: { sm: '640px', md: '820px', lg: '1080px', xl: '1320px' },
     extend: {
-      fontFamily: {
-        sans: ['var(--font-sans)', ...fontFamily.sans],
-        display: ['var(--font-display)', ...fontFamily.serif],
-        mono: ['var(--font-mono)', ...fontFamily.mono],
-      },
+      fontFamily: { sans: ['var(--font-sans)', ...fontFamily.sans] },
       colors: {
-        background: {
-          DEFAULT: '#F3F0E8',
-          dark: '#110F0C',
-        },
-        foreground: {
-          DEFAULT: '#1A1612',
-          dark: '#F3EEE6',
-        },
-        muted: {
-          DEFAULT: '#5E574E',
-          dark: '#A89F92',
-        },
-        accent: {
-          DEFAULT: '#8F3D2B',
-          light: '#C46A52',
-          dark: '#E4A08F',
-        },
-        border: {
-          DEFAULT: '#DDD6C8',
-          dark: '#2C2823',
-        },
-        paper: {
-          DEFAULT: '#E7E1D6',
-          dark: '#1B1814',
-        },
+        ground: token('ground'),
+        table: token('table'),
+        sheet: token('sheet'),
+        ink: token('ink'),
+        soft: token('soft'),
+        line: token('line'),
+        red: token('red'),
+        yellow: token('yellow'),
+        green: token('green'),
+        blue: token('blue'),
       },
       fontSize: {
-        'display': ['3.5rem', { lineHeight: '0.96', letterSpacing: '-0.035em', fontWeight: '600' }],
-        'h1': ['2.75rem', { lineHeight: '1.08', letterSpacing: '-0.03em', fontWeight: '600' }],
-        'h2': ['2rem', { lineHeight: '1.15', letterSpacing: '-0.02em', fontWeight: '600' }],
-        'h3': ['1.35rem', { lineHeight: '1.3', letterSpacing: '-0.015em', fontWeight: '600' }],
-        'body': ['1.0625rem', { lineHeight: '1.7' }],
-        'body-sm': ['0.9375rem', { lineHeight: '1.65' }],
-        'caption': ['0.75rem', { lineHeight: '1.5', letterSpacing: '0.04em' }],
+        display: ['clamp(2.5rem, 1.5rem + 4.2vw, 5rem)', { lineHeight: '0.98', letterSpacing: '-0.035em', fontWeight: '600' }],
+        title: ['clamp(1.75rem, 1.35rem + 1.6vw, 2.75rem)', { lineHeight: '1.06', letterSpacing: '-0.028em', fontWeight: '600' }],
+        heading: ['1.375rem', { lineHeight: '1.2', letterSpacing: '-0.015em', fontWeight: '600' }],
+        lead: ['clamp(1.1875rem, 1.1rem + 0.4vw, 1.4375rem)', { lineHeight: '1.42', letterSpacing: '-0.008em' }],
+        base: ['1.0625rem', { lineHeight: '1.6' }],
+        small: ['0.9375rem', { lineHeight: '1.5' }],
       },
-      maxWidth: {
-        'content': '1120px',
-        'prose': '68ch',
-      },
-      spacing: {
-        '18': '4.5rem',
-        '22': '5.5rem',
-      },
-    },
-    screens: {
-      'xs': '480px',
-      'sm': '640px',
-      'md': '768px',
-      'lg': '1024px',
-      'xl': '1280px',
-      '2xl': '1536px',
+      maxWidth: { page: '1280px', read: '65ch' },
     },
   },
   plugins: [],

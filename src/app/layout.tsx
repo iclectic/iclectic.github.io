@@ -1,106 +1,61 @@
 import '../styles/globals.css'
-import type { Metadata } from 'next'
-import { Fraunces, IBM_Plex_Sans, IBM_Plex_Mono } from 'next/font/google'
+import type { Metadata, Viewport } from 'next'
+import { Familjen_Grotesk } from 'next/font/google'
 import Footer from '@/components/layout/Footer'
 import Header from '@/components/layout/Header'
-import SkipToContent from '@/components/layout/SkipToContent'
-import { siteSettings } from '@/data/site'
+import { GlideProvider } from '@/components/ui/Glide'
+import { site } from '@/data/site'
 
-const plexSans = IBM_Plex_Sans({
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
-  variable: '--font-sans',
-  display: 'swap',
-})
-
-const fraunces = Fraunces({
-  subsets: ['latin'],
-  weight: ['500', '600', '700'],
-  variable: '--font-display',
-  display: 'swap',
-})
-
-const plexMono = IBM_Plex_Mono({
-  subsets: ['latin'],
-  weight: ['400', '500'],
-  variable: '--font-mono',
-  display: 'swap',
-})
+const sans = Familjen_Grotesk({ subsets: ['latin'], variable: '--font-sans', display: 'swap' })
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteSettings.url),
-  title: {
-    default: 'Ibim Braide · Software engineer and community organiser',
-    template: `%s | ${siteSettings.author.name}`,
-  },
-  description: siteSettings.description,
-  applicationName: siteSettings.name,
-  authors: [{ name: siteSettings.author.name, url: siteSettings.url }],
-  creator: siteSettings.author.name,
-  publisher: siteSettings.author.name,
+  metadataBase: new URL(site.url),
+  title: { default: site.title, template: `%s | ${site.name}` },
+  description: site.description,
+  applicationName: site.name,
+  authors: [{ name: site.name, url: site.url }],
   alternates: {
-    canonical: siteSettings.url,
-    types: {
-      'application/rss+xml': '/rss.xml',
-      'application/atom+xml': '/atom.xml',
-    },
+    types: { 'application/rss+xml': '/rss.xml', 'application/atom+xml': '/atom.xml' },
   },
   icons: {
     icon: [
       { url: '/icon.svg', type: 'image/svg+xml' },
-      { url: '/favicon.ico', sizes: 'any' },
       { url: '/favicon-32x32.png', type: 'image/png', sizes: '32x32' },
-      { url: '/favicon-16x16.png', type: 'image/png', sizes: '16x16' },
+      { url: '/favicon.ico', sizes: '16x16 32x32 48x48' },
     ],
-    apple: [
-      { url: '/apple-icon.png', type: 'image/png', sizes: '180x180' },
-    ],
-    other: [
-      { rel: 'mask-icon', url: '/favicon-monochrome.svg', color: '#0B0F14' },
-    ],
-  },
-  openGraph: {
-    type: 'website',
-    locale: siteSettings.locale,
-    url: siteSettings.url,
-    siteName: siteSettings.name,
-    title: 'Ibim Braide · Software engineer and community organiser',
-    description: siteSettings.description,
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Ibim Braide · Software engineer and community organiser',
-    description: siteSettings.description,
-    creator: siteSettings.author.twitter,
-  },
-  robots: {
-    index: true,
-    follow: true,
+    apple: [{ url: '/apple-icon.png', sizes: '180x180' }],
   },
 }
 
+export const viewport: Viewport = {
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#bed6e8' },
+    { media: '(prefers-color-scheme: dark)', color: '#182d40' },
+  ],
+}
+
+const themeScript = `(function(){try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.classList.add('dark')}catch(e){}})()`
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-GB" suppressHydrationWarning>
+    <html lang="en-GB" className={sans.variable} suppressHydrationWarning>
       <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem('theme');var d=window.matchMedia('(prefers-color-scheme:dark)').matches;if(t==='dark'||(!t&&d)){document.documentElement.classList.add('dark')}}catch(e){}})()`,
-          }}
-        />
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body
-        className={`
-          ${plexSans.variable}
-          ${fraunces.variable}
-          ${plexMono.variable}
-          font-sans min-h-screen
-        `}
-      >
-        <SkipToContent />
-        <Header />
-        <main id="main-content">{children}</main>
-        <Footer />
+      <body>
+        <a
+          href="#main"
+          className="button fixed left-4 top-3 z-[60] -translate-y-20 focus:translate-y-0"
+        >
+          Skip to content
+        </a>
+        <GlideProvider>
+          <Header />
+          <main id="main" tabIndex={-1} className="outline-none">
+            {children}
+          </main>
+          <Footer />
+        </GlideProvider>
       </body>
     </html>
   )

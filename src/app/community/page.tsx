@@ -1,370 +1,69 @@
-import Image from 'next/image'
-import CommunityEventCard from '@/components/cards/CommunityEventCard'
-import SpeakerArchiveCard from '@/components/cards/SpeakerArchiveCard'
-import PageHero from '@/components/layout/PageHero'
-import SectionHeader from '@/components/layout/SectionHeader'
-import Button from '@/components/primitives/Button'
-import Card from '@/components/primitives/Card'
-import Container from '@/components/primitives/Container'
-import Section from '@/components/primitives/Section'
-import {
-  getCommunityEvents,
-  getCommunityGallery,
-  getCommunityHighlights,
-  getCommunityMetrics,
-  getCommunityMilestones,
-  getCommunityOperations,
-  getCommunityReferences,
-  getCommunityRoles,
-  getCommunitySpeakers,
-  getCommunityWorkstreams,
-} from '@/lib/content'
+import { communities, events } from '@/data/record'
+import { GlideLink } from '@/components/ui/Glide'
+import { shortDate } from '@/lib/format'
 import { createMetadata } from '@/lib/seo'
 
 export const metadata = createMetadata({
   title: 'Community',
-  description: 'Community leadership across Flutter Birmingham and Golang Birmingham with practical, collaborative delivery.',
+  description: 'Ibim Braide is the main organiser of Flutter Birmingham, Golang Birmingham and Brum.js.',
   path: '/community',
 })
 
-function formatEventDate(dateString: string) {
-  if (/^\d{4}$/.test(dateString)) {
-    return dateString
-  }
-
-  if (/^[A-Za-z]+\s+\d{4}$/.test(dateString)) {
-    return dateString
-  }
-
-  const date = new Date(dateString)
-  if (Number.isNaN(date.getTime())) {
-    return dateString
-  }
-
-  return date.toLocaleDateString('en-GB', {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
-  })
-}
+const tints = ['tint-blue', 'tint-green', 'tint-yellow']
 
 export default function CommunityPage() {
-  const communityRoles = getCommunityRoles()
-  const communityMetrics = getCommunityMetrics()
-  const communityWorkstreams = getCommunityWorkstreams()
-  const communityOperations = getCommunityOperations()
-  const communityHighlights = getCommunityHighlights()
-  const communityReferences = getCommunityReferences()
-  const communityEvents = getCommunityEvents()
-  const communitySpeakers = getCommunitySpeakers()
-  const communityMilestones = getCommunityMilestones()
-  const communityGallery = getCommunityGallery()
-
   return (
-    <>
-      <PageHero
-        eyebrow="Community"
-        title="Community leadership grounded in practical engineering"
-        description="I organise Flutter Birmingham and help lead Golang Birmingham with the organising team. I focus on practical learning, inclusive communities, and creating space for engineers to share honest delivery lessons."
-        actions={[
-          {
-            label: 'Flutter Birmingham meetup',
-            href: 'https://www.meetup.com/flutter-birmingham/',
-            variant: 'secondary',
-            external: true,
-          },
-          {
-            label: 'Golang Birmingham meetup',
-            href: 'https://www.meetup.com/birminghamgodevs/',
-            variant: 'secondary',
-            external: true,
-          },
-          { label: 'View speaking work', href: '/speaking', variant: 'secondary' },
-          { label: 'Partner with the community', href: '/contact', variant: 'ghost' },
-        ]}
-      />
+    <div className="page pt-14 md:pt-20">
+      <h1 className="max-w-[15ch] text-display">Three developer communities in one city</h1>
+      <p className="mt-6 max-w-read text-lead">
+        I am the main organiser of Flutter Birmingham, Golang Birmingham and Brum.js. The work is finding speakers,
+        rooms and sponsors, and making sure that somebody new feels welcome.
+      </p>
 
-      {communityMetrics.length > 0 ? (
-        <Section>
-          <Container>
-            <SectionHeader
-              title="Leadership snapshot"
-              description="Evidence of consistent delivery and collaborative leadership."
-            />
-            <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-              {communityMetrics.map((metric) => (
-                <Card key={metric.label} className="p-6">
-                  <p className="text-caption uppercase tracking-[0.2em] text-muted dark:text-muted-dark">
-                    {metric.label}
-                  </p>
-                  <p className="mt-3 font-display text-h2 text-foreground dark:text-foreground-dark">
-                    {metric.value}
-                  </p>
-                  <p className="mt-2 text-body-sm text-muted dark:text-muted-dark">
-                    {metric.description}
-                  </p>
-                </Card>
-              ))}
+      <ul className="mt-20 space-y-20">
+        {communities.map((community, index) => (
+          <li key={community.id} className={`rise grid items-center gap-8 md:grid-cols-[18rem_1fr] md:gap-14 ${index % 2 ? 'lg:pl-40' : ''}`}>
+            <div aria-hidden="true" className={`flex aspect-square w-52 items-center justify-center rounded-full p-6 text-center text-title text-[#0e202e] md:w-72 ${tints[index]}`}>
+              {community.name}
             </div>
-          </Container>
-        </Section>
-      ) : null}
-
-      <Section>
-        <Container>
-          <SectionHeader
-            title="Leadership roles"
-            description="Hands on responsibilities that keep the communities running and growing."
-          />
-          <div className="mt-8 grid gap-6 md:grid-cols-2">
-            {communityRoles.map((role) => (
-              <Card key={role.name} className="p-6">
-                <h3 className="font-display text-h3 text-foreground dark:text-foreground-dark">
-                  {role.name}
-                </h3>
-                <p className="mt-1 text-body-sm text-accent">{role.role}</p>
-                <p className="mt-3 text-body-sm text-muted dark:text-muted-dark">
-                  {role.summary}
-                </p>
-                <a
-                  href={role.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-4 inline-flex items-center text-body-sm font-medium text-accent hover:underline underline-offset-2"
-                >
-                  Visit meetup page
-                </a>
-              </Card>
-            ))}
-          </div>
-        </Container>
-      </Section>
-
-      <Section>
-        <Container>
-          <SectionHeader
-            title="Programming and speaker pipeline"
-            description="How I plan sessions and support speakers so the learning stays practical."
-          />
-          <div className="mt-8 grid gap-6 md:grid-cols-2">
-            {communityWorkstreams.map((item) => (
-              <Card key={item.title} className="p-6">
-                <h3 className="font-display text-h3 text-foreground dark:text-foreground-dark">
-                  {item.title}
-                </h3>
-                <p className="mt-2 text-body-sm text-muted dark:text-muted-dark">
-                  {item.description}
-                </p>
-              </Card>
-            ))}
-          </div>
-        </Container>
-      </Section>
-
-      <Section>
-        <Container>
-          <SectionHeader
-            title="Event planning and delivery"
-            description="The operational work that keeps meetups steady and enjoyable."
-          />
-          <div className="mt-8 grid gap-6 md:grid-cols-3">
-            {communityOperations.map((item) => (
-              <Card key={item.title} className="p-6">
-                <h3 className="font-display text-h3 text-foreground dark:text-foreground-dark">
-                  {item.title}
-                </h3>
-                <p className="mt-2 text-body-sm text-muted dark:text-muted-dark">
-                  {item.description}
-                </p>
-              </Card>
-            ))}
-          </div>
-        </Container>
-      </Section>
-
-      <Section>
-        <Container>
-          <SectionHeader
-            title="Community impact"
-            description="The outcomes I prioritise when working with the organising teams."
-          />
-          <div className="mt-8 grid gap-6 md:grid-cols-3">
-            {communityHighlights.map((item) => (
-              <Card key={item.title} className="p-6">
-                <h3 className="font-display text-h3 text-foreground dark:text-foreground-dark">
-                  {item.title}
-                </h3>
-                <p className="mt-2 text-body-sm text-muted dark:text-muted-dark">
-                  {item.description}
-                </p>
-              </Card>
-            ))}
-          </div>
-        </Container>
-      </Section>
-
-      {communityReferences.length > 0 ? (
-        <Section>
-          <Container>
-            <SectionHeader
-              title="Public documentation trail"
-              description="References that make the work easier to verify across meetup pages, speaking, and published writing."
-            />
-            <div className="mt-8 grid gap-6 md:grid-cols-2">
-              {communityReferences.map((item) => (
-                <Card key={`${item.type}-${item.title}`} className="p-6">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="rounded-full bg-accent/10 px-3 py-1 text-caption font-medium text-accent">
-                      {item.type}
-                    </span>
-                    <span className="text-caption text-muted dark:text-muted-dark">
-                      {formatEventDate(item.date)}
-                    </span>
-                  </div>
-                  <h3 className="mt-4 font-display text-h3 text-foreground dark:text-foreground-dark">
-                    {item.title}
-                  </h3>
-                  <p className="mt-2 text-body-sm text-muted dark:text-muted-dark">
-                    {item.description}
-                  </p>
-                  <div className="mt-4">
-                    <Button href={item.link} variant="link" external={item.external}>
-                      {item.cta}
-                    </Button>
-                  </div>
-                </Card>
-              ))}
-            </div>
-          </Container>
-        </Section>
-      ) : null}
-
-      {communityEvents.length > 0 ? (
-        <Section>
-          <Container>
-            <SectionHeader
-              title="Events calendar"
-              description="A dated record of sessions and community activity that can be tied back to public pages."
-            />
-            <div className="mt-8 space-y-4">
-              {communityEvents.map((event) => (
-                <CommunityEventCard
-                  key={`${event.title}-${event.date}`}
-                  event={event}
-                  displayDate={formatEventDate(event.date)}
-                />
-              ))}
-            </div>
-          </Container>
-        </Section>
-      ) : null}
-
-      {communitySpeakers.length > 0 ? (
-        <Section>
-          <Container>
-            <SectionHeader
-              title="Speaker archive"
-              description="A record of speakers and sessions I have supported."
-            />
-            <div className="mt-8 grid gap-6 md:grid-cols-2">
-              {communitySpeakers.map((speaker) => (
-                <SpeakerArchiveCard
-                  key={`${speaker.name}-${speaker.date}`}
-                  speaker={speaker}
-                  displayDate={formatEventDate(speaker.date)}
-                />
-              ))}
-            </div>
-          </Container>
-        </Section>
-      ) : null}
-
-      {communityMilestones.length > 0 ? (
-        <Section tone="subtle">
-          <Container>
-            <SectionHeader
-              title="Milestones and momentum"
-              description="A short record of community moments worth noting."
-            />
-            <div className="mt-8 grid gap-6 md:grid-cols-3">
-              {communityMilestones.map((item) => (
-                <Card key={item.title} className="p-6">
-                  <p className="text-caption uppercase tracking-[0.2em] text-muted dark:text-muted-dark">
-                    {item.date}
-                  </p>
-                  <h3 className="mt-3 font-display text-h3 text-foreground dark:text-foreground-dark">
-                    {item.title}
-                  </h3>
-                  <p className="mt-2 text-body-sm text-muted dark:text-muted-dark">
-                    {item.description}
-                  </p>
-                </Card>
-              ))}
-            </div>
-          </Container>
-        </Section>
-      ) : null}
-
-      {communityGallery.length > 0 ? (
-        <Section>
-          <Container>
-            <SectionHeader
-              title="Gallery and media"
-              description="Photos, posters, and highlights from community activity."
-            />
-            <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-              {communityGallery.map((item) => (
-                <Card key={item.title} className="p-5">
-                  <div className="relative aspect-[4/3] overflow-hidden rounded-lg border border-border dark:border-border-dark">
-                    <Image
-                      src={item.image}
-                      alt={item.title}
-                      fill
-                      className="object-cover"
-                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
-                    />
-                    <span className="absolute left-3 top-3 rounded-full bg-background/90 px-3 py-1 text-caption font-medium text-foreground shadow-sm backdrop-blur dark:bg-background-dark/90 dark:text-foreground-dark">
-                      {item.type}
-                    </span>
-                  </div>
-                  <h3 className="mt-4 font-display text-h3 text-foreground dark:text-foreground-dark">
-                    {item.title}
-                  </h3>
-                  <p className="mt-2 text-body-sm text-muted dark:text-muted-dark">
-                    {item.description}
-                  </p>
-                </Card>
-              ))}
-            </div>
-          </Container>
-        </Section>
-      ) : null}
-
-      <Section tone="subtle">
-        <Container>
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h2 className="font-display text-h2 text-foreground dark:text-foreground-dark">
-                Share a session idea or partner with the community
-              </h2>
-              <p className="mt-2 text-body text-muted dark:text-muted-dark">
-                I welcome speaker recommendations, venue support, and collaborations that keep the learning useful.
+              <h2 className="text-title">{community.name}</h2>
+              <p className="mt-1 font-medium text-soft">{community.role}. {community.size}.</p>
+              <p className="mt-4 max-w-[56ch] text-lead">{community.about}</p>
+              <p className="mt-5 flex flex-wrap gap-x-5 gap-y-2">
+                {community.sources.map((source) => (
+                  <a key={source.href} href={source.href} className="link font-semibold">
+                    {community.name} {source.label === 'Meetup' ? 'on Meetup' : 'website'}
+                  </a>
+                ))}
               </p>
             </div>
-            <div className="flex flex-wrap gap-3">
-              <Button href="/speaking" variant="secondary">
-                Speaking and workshops
-              </Button>
-              <Button href="/writing" variant="secondary">
-                Writing and notes
-              </Button>
-              <Button href="/contact" variant="primary">
-                Get in touch
-              </Button>
-            </div>
-          </div>
-        </Container>
-      </Section>
-    </>
+          </li>
+        ))}
+      </ul>
+
+      <section className="mt-28">
+        <h2 className="text-title">Events in 2026</h2>
+        <ul className="mt-8 divide-y divide-line border-y border-line">
+          {events.map((event) => (
+            <li key={event.href} className="grid gap-x-8 gap-y-1 py-5 md:grid-cols-[8rem_1.5fr_1fr]">
+              <time dateTime={event.date} className="text-soft">{shortDate(event.date)}</time>
+              <a href={event.href} className="link w-fit font-semibold">{event.title}</a>
+              <p className="text-small text-soft">{event.community}. {event.speakers}.</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="mt-24 grid gap-8 lg:grid-cols-[1fr_1.4fr]">
+        <h2 className="text-title">Speak, host or sponsor</h2>
+        <div>
+          <p className="max-w-read">
+            If you would like to give a talk, offer a room or support an event, I would be glad to hear from you.
+          </p>
+          <p className="mt-6"><GlideLink href="/contact" className="button">Get in touch</GlideLink></p>
+        </div>
+      </section>
+    </div>
   )
 }

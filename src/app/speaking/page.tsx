@@ -1,107 +1,75 @@
-import PageHero from '@/components/layout/PageHero'
-import SectionHeader from '@/components/layout/SectionHeader'
-import SpeakingCard from '@/components/cards/SpeakingCard'
-import Button from '@/components/primitives/Button'
-import Card from '@/components/primitives/Card'
-import Container from '@/components/primitives/Container'
-import Section from '@/components/primitives/Section'
-import {
-  getOrganiserExpectations,
-  getSpeakingEngagements,
-  getSpeakingTopics,
-} from '@/lib/content'
+import { GlideLink } from '@/components/ui/Glide'
+import { paper, talks } from '@/data/record'
+import { longDate } from '@/lib/format'
 import { createMetadata } from '@/lib/seo'
 
 export const metadata = createMetadata({
-  title: 'Speaking',
-  description: 'Talks and workshops on engineering craft, AI ethics, and community leadership.',
+  title: 'Speaking and research',
+  description: 'Talks by Ibim Braide on state and application correctness in Flutter, and a research paper on ethics and AI.',
   path: '/speaking',
 })
 
+const tints = ['tint-yellow', 'tint-red', 'tint-blue']
+
 export default function SpeakingPage() {
-  const speakingTopics = getSpeakingTopics()
-  const speakingEngagements = getSpeakingEngagements()
-  const organiserExpectations = getOrganiserExpectations()
-
   return (
-    <>
-      <PageHero
-        eyebrow="Speaking"
-        title="Talks focused on practical engineering and community impact"
-        description="I speak about engineering craft, Flutter, delivery clarity, and community leadership. Sessions are designed to be practical, grounded in real work, and useful for teams or meetup audiences rather than performative."
-        actions={[
-          { label: 'Invite me to speak', href: '/contact', variant: 'primary' },
-          { label: 'View community work', href: '/community', variant: 'secondary' },
-          { label: 'Read my writing', href: '/writing', variant: 'ghost' },
-        ]}
-      />
+    <div className="page pt-14 md:pt-20">
+      <h1 className="max-w-[14ch] text-display">Talks about state, without the headache</h1>
+      <p className="mt-6 max-w-read text-lead">
+        I speak about how applications hold on to the truth, and where they lose it. These are the talks I have given.
+      </p>
 
-      <Section>
-        <Container>
-          <SectionHeader
-            title="Current topics"
-            description="Sessions I can deliver for meetups, conferences, team events, and community programmes."
-          />
-          <div className="mt-8 grid gap-6 md:grid-cols-3">
-            {speakingTopics.map((topic) => (
-              <SpeakingCard key={topic.title} variant="topic" item={topic} />
-            ))}
-          </div>
-        </Container>
-      </Section>
-
-      <Section>
-        <Container>
-          <SectionHeader
-            title="Recent engagements"
-            description="Delivered sessions and the kinds of outcomes they were designed to support."
-          />
-          <div className="mt-8 space-y-4">
-            {speakingEngagements.map((item) => (
-              <SpeakingCard key={`${item.title}-${item.date}`} variant="engagement" item={item} />
-            ))}
-          </div>
-        </Container>
-      </Section>
-
-      <Section>
-        <Container>
-          <SectionHeader
-            title="What organisers can expect"
-            description="A simple working style that helps organisers assess fit quickly."
-          />
-          <div className="mt-8 grid gap-6 md:grid-cols-3">
-            {organiserExpectations.map((item) => (
-              <Card key={item.title} className="p-6">
-                <h3 className="font-display text-h3 text-foreground dark:text-foreground-dark">
-                  {item.title}
-                </h3>
-                <p className="mt-2 text-body-sm text-muted dark:text-muted-dark">
-                  {item.description}
-                </p>
-              </Card>
-            ))}
-          </div>
-        </Container>
-      </Section>
-
-      <Section tone="subtle">
-        <Container>
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <h2 className="font-display text-h2 text-foreground dark:text-foreground-dark">
-                Planning a technical event
-              </h2>
-              <p className="mt-2 text-body text-muted dark:text-muted-dark">
-                Share the audience, format, and goals and I will propose the most suitable session.
+      <ol className="mt-16 space-y-6">
+        {talks.map((talk, index) => (
+          <li key={talk.id} className={`rise grid overflow-hidden rounded-2xl text-[#0e202e] md:grid-cols-[1fr_17rem] ${tints[index % tints.length]}`}>
+            <div className="p-7 md:p-10">
+              <h2 className="max-w-[24ch] text-title">{talk.title}</h2>
+              <p className="mt-4 max-w-[56ch]">{talk.summary}</p>
+              <p className="mt-6 flex flex-wrap gap-x-5 gap-y-2">
+                {talk.sources.map((source) => (
+                  <a key={source.href} href={source.href} className="font-semibold underline underline-offset-4">{source.label}</a>
+                ))}
               </p>
             </div>
-            <Button href="/contact" variant="primary">
-              Request a talk
-            </Button>
-          </div>
-        </Container>
-      </Section>
-    </>
+            <div className="flex flex-col justify-between gap-6 border-t-2 border-dashed border-[#0e202e]/40 p-7 md:border-l-2 md:border-t-0 md:p-10">
+              <p className="text-heading">
+                {talk.event}
+                <span className="block text-base font-normal tracking-normal">{talk.place}</span>
+              </p>
+              <p>
+                <time dateTime={talk.date} className="font-semibold">{longDate(talk.date)}</time>
+                {talk.with ? <span className="block text-small">With {talk.with}</span> : null}
+              </p>
+            </div>
+          </li>
+        ))}
+      </ol>
+
+      <section className="mt-28 grid gap-10 lg:grid-cols-[1fr_1.4fr]">
+        <h2 className="text-title">Research</h2>
+        <div>
+          <h3 className="text-heading">
+            <a href={paper.href} className="link">{paper.title}</a>
+          </h3>
+          <p className="mt-3 max-w-read">{paper.summary}</p>
+          <p className="mt-3 max-w-read text-small text-soft">
+            Posted on <time dateTime={paper.date}>{longDate(paper.date)}</time>. {paper.note}
+          </p>
+        </div>
+      </section>
+
+      <section className="mt-24 grid gap-10 lg:grid-cols-[1fr_1.4fr]">
+        <h2 className="text-title">Invite me</h2>
+        <div>
+          <p className="max-w-read">
+            I am happy to speak at meetups, universities and conferences about state, race conditions, and how to tell
+            whether an application is right.
+          </p>
+          <p className="mt-6">
+            <GlideLink href="/contact" className="button">Get in touch</GlideLink>
+          </p>
+        </div>
+      </section>
+    </div>
   )
 }
