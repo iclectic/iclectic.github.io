@@ -9,7 +9,7 @@ Checked on 30 December 2026. This file is public, so it holds no private informa
 | Status, stack and design of each project | README in each repository | Read directly |
 | Fourteen merged pull requests, with dates | Links in `src/data/record.ts` | GitHub search for merged pull requests |
 | Three talks | Event pages in `src/data/record.ts` | Read directly |
-| 2026 community events | Meetup pages in `src/data/record.ts` | Read directly |
+| 2026 community events | Meetup pages in `src/data/record.ts` | Read directly, and compared with the past events listed by both groups on 1 January 2027 |
 | Membership, rounded | Public Meetup pages | Read directly |
 | Paper on ethics and AI | [SSRN 6153030](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6153030) | Search results only, because the page refuses automated reading |
 | Articles on DEV | [dev.to/intelgreatnez](https://dev.to/intelgreatnez) | Read directly |
@@ -34,3 +34,8 @@ These are not on the site, except for the earlier roles.
 - Unsupported figures for sessions, first-time speakers and repositories were removed.
 - Links to repositories that are not public were removed.
 - Pages with placeholder text were retired.
+
+## Corrected in January 2027
+
+- The Golang Birmingham event on 25 March 2026 was missing from the list of events. Its Meetup page gives the weekday as
+  Tuesday in the description, but the event record and the calendar agree on Wednesday 25 March.
