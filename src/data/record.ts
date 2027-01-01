@@ -158,6 +158,7 @@ export const events: CommunityEvent[] = [
   { date: '2026-09-15', title: 'One Login, Many Apps', community: 'Flutter Birmingham', speakers: 'George Ikwegbu', href: fb(316346167) },
   { date: '2026-07-07', title: 'Flutter Futures with GenUI and Edge AI', community: 'Flutter Birmingham', speakers: 'Manu Kenchappa Junjanna and Damilare Bakare', href: fb(314819862) },
   { date: '2026-07-02', title: 'Distributed compute, Fx and SSH routing', community: 'Golang Birmingham', speakers: 'Richard Hill, Ryan Lee and Justin Chadwell', href: gb(315166517) },
+  { date: '2026-03-25', title: 'JSON schemas and durable execution', community: 'Golang Birmingham', speakers: 'Ryan Lee and Simon Emms', href: gb(313513817) },
   { date: '2026-03-23', title: 'Golden Tests: Your CI’s Pixel Patrol', community: 'Flutter Birmingham', speakers: 'Online session', href: fb(313712345) },
   { date: '2026-02-27', title: 'Building Better Flutter Applications', community: 'Flutter Birmingham', speakers: 'Ibim Braide and Oluwabukunmi Rufus', href: fb(313271962) },
   { date: '2026-01-24', title: 'Mobile Frameworks Comparison', community: 'Flutter Birmingham', speakers: 'Franklin Oladipo and Daniel Jermaine', href: fb(312994946) },
